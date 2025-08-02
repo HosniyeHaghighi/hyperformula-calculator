@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HyperFormula MVP Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>HyperFormula</h1>
+        <div class="spreadsheet">
+            <div class="cell-group">
+                <label for="cellA1">A1:</label>
+                <input type="text" id="cellA1" placeholder="مقدار A1" value="10">
+            </div>
+            <div class="cell-group">
+                <label for="cellB1">B1:</label>
+                <input type="text" id="cellB1" placeholder="مقدار B1" value="20">
+            </div>
+            <div class="cell-group">
+                <label for="cellC1">C1:</label>
+                <input type="text" id="cellC1" placeholder="مقدار C1" value="5">
+            </div>
+            <div class="cell-group">
+                <label for="formula">فرمول (D1):</label>
+                <input type="text" id="formula" placeholder="=SUM(A1:C1)" value="=SUM(A1:C1)">
+            </div>
+            <div class="result-group">
+                <label>نتیجه:</label>
+                <div id="result">0</div>
+            </div>
+        </div>
+        <button id="calculate">محاسبه</button>
+        <div class="examples">
+            <h3>نمونه فرمول‌ها:</h3>
+            <ul>
+                <li>=SUM(A1:C1) - جمع سلول‌ها</li>
+                <li>=AVERAGE(A1:C1) - میانگین</li>
+                <li>=A1*B1+C1 - عملیات ترکیبی</li>
+                <li>=MAX(A1:C1) - حداکثر مقدار</li>
+                <li>=MIN(A1:C1) - حداقل مقدار</li>
+            </ul>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/hyperformula@3.0.0/dist/hyperformula.full.min.js"></script>
+    <script>
+        if (typeof HyperFormula === 'undefined') {
+            console.error('HyperFormula failed to load from CDN');
+            document.getElementById('result').textContent = 'خطا در بارگذاری کتابخانه';
+        } else {
+            console.log('HyperFormula loaded successfully');
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
+
